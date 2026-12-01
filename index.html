@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple informational page about ISRO, the Indian Space Research Organisation.">
+  <title>ISRO - Indian Space Research Organisation</title>
+  <style>
+    :root {
+      --navy: #0b1d3a;
+      --blue: #1a4f9c;
+      --saffron: #ff9933;
+      --green: #138808;
+      --light: #f4f6fb;
+      --text: #222;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--light);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    /* Header & navigation */
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 4px solid var(--saffron);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--saffron);
+    }
+
+    .nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .nav ul a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav ul a:hover,
+    .nav ul a:focus {
+      color: var(--saffron);
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 70% 30%, #23457a 0%, var(--navy) 60%, #050d1c 100%);
+      color: #fff;
+      text-align: center;
+      padding: 6rem 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: #d6e0f5;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--saffron);
+      color: var(--navy);
+      padding: 0.75rem 1.6rem;
+      border-radius: 4px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      background: #ffb366;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.2rem;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    section h2::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      margin: 0.6rem auto 0;
+      background: linear-gradient(to right, var(--saffron) 33%, #fff 33%, #fff 66%, var(--green) 66%);
+      border: 1px solid #ddd;
+    }
+
+    .about p {
+      max-width: 850px;
+      margin: 0 auto 1rem;
+      text-align: justify;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .fact {
+      background: #fff;
+      border-left: 5px solid var(--saffron);
+      padding: 1rem;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--blue);
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--blue);
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+
+    .card .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      background: var(--light);
+      color: var(--blue);
+      padding: 0.15rem 0.6rem;
+      border-radius: 12px;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Launch vehicles table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    th,
+    td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e3e7ef;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    tr:nth-child(even) td {
+      background: #f9fafc;
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+    }
+
+    .contact address {
+      font-style: normal;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #c5d0e6;
+      text-align: center;
+      padding: 1.5rem 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--saffron);
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        justify-content: center;
+      }
+
+      .nav ul {
+        justify-content: center;
+        gap: 0.8rem;
+      }
+
+      .hero {
+        padding: 4rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" class="logo">IS<span>RO</span></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#missions">Missions</a></li>
+        <li><a href="#vehicles">Launch Vehicles</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <h1>Indian Space Research Organisation</h1>
+      <p>Harnessing space technology for national development while pursuing space science research and planetary exploration.</p>
+      <a href="#missions" class="btn">Explore Missions</a>
+    </div>
+
+    <section class="about" id="about">
+      <h2>About ISRO</h2>
+      <p>
+        The Indian Space Research Organisation (ISRO) is the national space agency of India, operating under the
+        Department of Space, Government of India. It was formed on 15 August 1969, building on the work of the
+        Indian National Committee for Space Research (INCOSPAR) set up under the vision of Dr. Vikram Sarabhai,
+        widely regarded as the father of the Indian space programme.
+      </p>
+      <p>
+        ISRO designs and builds satellites for communication, Earth observation and navigation, develops its own
+        launch vehicles, and carries out scientific missions to the Moon, Mars and the Sun.
+      </p>
+
+      <div class="facts">
+        <div class="fact"><strong>1969</strong>Year founded</div>
+        <div class="fact"><strong>Bengaluru</strong>Headquarters</div>
+        <div class="fact"><strong>Sriharikota</strong>Primary launch site</div>
+        <div class="fact"><strong>104</strong>Satellites launched on a single PSLV flight (2017)</div>
+      </div>
+    </section>
+
+    <section id="missions">
+      <h2>Major Missions</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Chandrayaan-3</h3>
+          <span class="tag">Moon &middot; 2023</span>
+          <p>Achieved a soft landing near the lunar south pole on 23 August 2023, making India the first country to land in that region.</p>
+        </article>
+        <article class="card">
+          <h3>Mangalyaan (MOM)</h3>
+          <span class="tag">Mars &middot; 2013</span>
+          <p>The Mars Orbiter Mission entered Mars orbit in September 2014, making India the first Asian nation to reach Mars orbit.</p>
+        </article>
+        <article class="card">
+          <h3>Aditya-L1</h3>
+          <span class="tag">Sun &middot; 2023</span>
+          <p>India's first dedicated solar observatory mission, placed in a halo orbit around the Sun-Earth Lagrange point L1.</p>
+        </article>
+        <article class="card">
+          <h3>Gaganyaan</h3>
+          <span class="tag">Human Spaceflight</span>
+          <p>India's human spaceflight programme, aiming to send astronauts to low Earth orbit aboard an indigenous crew vehicle.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="vehicles">
+      <h2>Launch Vehicles</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Vehicle</th>
+              <th scope="col">Full Name</th>
+              <th scope="col">Typical Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PSLV</td>
+              <td>Polar Satellite Launch Vehicle</td>
+              <td>Earth observation and small satellites to polar / sun-synchronous orbits</td>
+            </tr>
+            <tr>
+              <td>GSLV</td>
+              <td>Geosynchronous Satellite Launch Vehicle</td>
+              <td>Communication and navigation satellites to geosynchronous transfer orbit</td>
+            </tr>
+            <tr>
+              <td>LVM3</td>
+              <td>Launch Vehicle Mark-3</td>
+              <td>Heavy payloads; launched Chandrayaan-3 and selected for Gaganyaan</td>
+            </tr>
+            <tr>
+              <td>SSLV</td>
+              <td>Small Satellite Launch Vehicle</td>
+              <td>Low-cost, on-demand launches of small satellites</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <address>
+        Indian Space Research Organisation<br>
+        Antariksh Bhavan, New BEL Road<br>
+        Bengaluru, Karnataka, India
+      </address>
+      <a href="https://www.isro.gov.in" class="btn" target="_blank" rel="noopener noreferrer">Visit Official Website</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> ISRO Info Page. This is an unofficial, educational page.</p>
+    <p>For official information visit <a href="https://www.isro.gov.in" target="_blank" rel="noopener noreferrer">isro.gov.in</a>.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
